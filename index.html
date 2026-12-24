@@ -821,6 +821,11 @@ const SSK_COUNTS = [
   }
 
   initMap();
+  window.IBO_ON_UNLOCK = function () {
+    if (!map) return;
+    map.invalidateSize(true);
+    fitAll();
+  };
   document.getElementById("lhong-search").oninput = e => { lQuery = e.target.value; syncMarkers(); renderLhongTable(); };
   document.querySelectorAll(".langbar button").forEach(b => b.onclick = () => { LANG = b.dataset.lang; try { if (window.parent === window) localStorage.setItem("th-dom-lang", LANG); } catch (e) {} applyLang(); });
   applyLang();
